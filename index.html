@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Miranda | Rapunzel Profile</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            background: #2d0d52 url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=2000') no-repeat center center fixed;
+
+            background-size: cover;
+
+            font-family: 'Trebuchet MS', sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            min-height: 100vh;
+
+        }
+
+
+
+        /* Capa de color sobre el fondo */
+
+        .overlay {
+
+            position: fixed;
+
+            top: 0; left: 0; width: 100%; height: 100%;
+
+            background: rgba(45, 13, 82, 0.5); 
+
+            z-index: 0;
+
+        }
+
+
+
+        .card {
+
+            position: relative;
+
+            z-index: 1;
+
+            background: rgba(255, 255, 255, 0.15);
+
+            backdrop-filter: blur(15px);
+
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 2px solid rgba(255, 215, 0, 0.6);
+
+            border-radius: 30px;
+
+            padding: 30px;
+
+            width: 90%;
+
+            max-width: 450px;
+
+            text-align: center;
+
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+
+        }
+
+
+
+        .avatar {
+
+            width: 120px;
+
+            height: 120px;
+
+            border-radius: 50%;
+
+            border: 4px solid #ffd700;
+
+            margin-bottom: 15px;
+
+            object-fit: cover;
+
+        }
+
+
+
+        h1 {
+
+            color: #ffd700;
+
+            font-size: 3rem;
+
+            margin: 10px 0;
+
+            font-family: 'Brush Script MT', cursive;
+
+        }
+
+
+
+        p { color: #fff; line-height: 1.4; }
+
+
+
+        .btn-container {
+
+            margin: 20px 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+        }
+
+
+
+        .btn {
+
+            padding: 12px;
+
+            border-radius: 20px;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-family: inherit;
+
+            transition: 0.3s;
+
+        }
+
+
+
+        .btn-music { background: #f1c40f; color: #4b3621; }
+
+        .btn-about { background: #fff176; color: #333; border: 2px dashed #e67e22; }
+
+
+
+        /* Contenedores ocultos */
+
+        #video-container, #about-container {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: rgba(0,0,0,0.4);
+
+            border-radius: 15px;
+
+            border: 1px solid #ffd700;
+
+        }
+
+
+
+        /* Galería Horizontal */
+
+        .gallery {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            overflow-x: auto;
+
+        }
+
+
+
+        .gallery img {
+
+            width: 100px;
+
+            height: 100px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+
+            border: 2px solid #ffd700;
+
+            flex-shrink: 0;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div class="overlay"></div>
+
+
+
+    <div class="card">
+
+        <img src="https://xatimg.com/image/IFFAAa0Oq9qd.jpg" class="avatar" alt="Miranda">
+
+        <h1>Miranda</h1>
+
+        <p>✨ Buscando las luces flotantes ✨</p>
+
+
+
+        <div class="btn-container">
+
+            <button class="btn btn-music" onclick="mostrar('video-container')">🎵 Music</button>
+
+            <button class="btn btn-about" onclick="mostrar('about-container')">📝 About</button>
+
+        </div>
+
+
+
+        <div id="video-container">
+
+            <iframe width="100%" height="200" src="https://www.youtube.com/embed/xpynrWgSzuo" frameborder="0" allowfullscreen></iframe>
+
+        </div>
+
+
+
+        <div id="about-container">
+
+            <div class="gallery">
+
+                <img src="https://xatimg.com/image/sylUIgnU9CIO.jpg">
+
+                <img src="https://xatimg.com/image/xdjhNDT424k3.jpg">
+
+                <img src="https://xatimg.com/image/7rjoxDFdkaLb.jpg">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        function mostrar(id) {
+
+            // Lista de IDs a manejar
+
+            const ids = ['video-container', 'about-container'];
+
+            
+
+            ids.forEach(sectionId => {
+
+                const el = document.getElementById(sectionId);
+
+                if (sectionId === id) {
+
+                    // Si el elemento clickeado está oculto, lo muestra. Si no, lo oculta.
+
+                    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+
+                } else {
+
+                    // Oculta los demás siempre
+
+                    el.style.display = 'none';
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
